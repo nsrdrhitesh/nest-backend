@@ -1,0 +1,11 @@
+import { SetMetadata } from '@nestjs/common';
+
+export interface PermissionRequirement {
+  resource: string;
+  action: string;
+}
+
+export const PERMISSION_KEY = 'required_permission';
+
+export const RequirePermission = (resource: string, action: string) =>
+  SetMetadata(PERMISSION_KEY, { resource, action });
